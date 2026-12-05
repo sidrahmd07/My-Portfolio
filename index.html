@@ -194,6 +194,11 @@ body.go .hc>*{opacity:1;transform:none}body.go .panel{opacity:1;transform:none;f
 @media(max-width:860px){.pstage{height:520px}.gal2,.gal2.two{grid-template-columns:1fr 1fr}.gal2 figure{max-height:170px}.pstage.grid{grid-template-columns:1fr}}
 @media(max-width:520px){.gal2,.gal2.two{grid-template-columns:1fr}.gal2 figure{max-height:200px}}
 .fs{text-align:center;font-size:.88rem;min-height:1.4em}.fs.ok{color:#34d399}.fs.bad{color:#ff6b81}#sb:disabled{opacity:.6;cursor:wait}
+html,body{overflow-x:hidden;max-width:100%}#projects{overflow-x:clip}
+@media(max-width:560px){section{padding-left:4vw;padding-right:4vw}.th{margin-bottom:30px}.cc{padding:20px}.mailrow{font-size:.8rem}.stats div{padding:20px 4px}.num{font-size:1.9rem}.stats small{font-size:.58rem;letter-spacing:.1em}.pbody{padding:2px 18px 18px}.pbody h3{font-size:1.35rem}nav{padding-left:16px}.btns .btn{flex:1;text-align:center;padding:14px 10px}.panel{border-radius:26px}.hc{padding:6px 20px 34px}.role{font-size:.62rem;letter-spacing:.12em}}
+header{z-index:60!important}
+.hc{text-shadow:0 2px 14px rgba(0,0,0,.8)}.hc h1{text-shadow:none}.role{color:#ff4d6a}
+@media(max-width:700px){.pstage{height:450px}.smoke{opacity:.75}}
 </style>
 </head>
 <body>
@@ -317,7 +322,7 @@ body.go .hc>*{opacity:1;transform:none}body.go .panel{opacity:1;transform:none;f
 
 <script>
 /* ===== EDIT YOUR CONTENT HERE ===== */
-const CONFIG={email:"sid1929007@gmail.com",emailjs:{service:"service_zw3iqvp",template:"template_wagsuol",key:"xvV3JkV8vEeNV81g-"}, /* best option: see emailjs.com (fill these 3 values) */ formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07"}};
+const CONFIG={email:"sid192007@gmail.com",emailjs:{service:"",template:"",key:""}, /* best option: see emailjs.com (fill these 3 values) */ formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07",instagram:"",whatsapp:""}};
 const GH="sidrahmd07"; // your GitHub username. Projects below auto-link to matching repos.
 // repo:"" -> auto-match by name. If your repo has a different name, put the exact repo name in repo:"..."
 const PROJECTS=[
@@ -359,7 +364,7 @@ const dl=(u,l,t)=>u?`<a href="${u}" target="_blank" rel="noopener"${t?` title="$
 const links=p=>dl(p.gh||GHU+"?tab=repositories","GitHub",p.gh?"":"Opens my GitHub profile")+dl(p.demo,"Live demo");
 const cards=PROJECTS.map((p,i)=>{const c=mk("article","card pcard",`<div class="pimw"><img class="pim" src="${p.img}" alt="${p.n} project artwork" width="1200" height="750" loading="lazy"><span class="pnum">0${i+1}</span></div><div class="pbody"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.t.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="gm"></div><div class="links">${links(p)}</div></div>`);$("#pstage").append(c);return c});
 let cur=0,N=cards.length,ent=0,hov=0,grid=0;const pst=$("#pstage");
-function lay(){if(grid)return;cards.forEach((c,i)=>{let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.abs(d),w=c.offsetWidth;c.style.transform=`translateX(${d*w*.74}px) translateZ(${ent?-a*190:-1200}px) rotateY(${-d*26}deg) scale(${1-a*.05})`;c.style.opacity=ent?(a>2?0:1-a*.34):0;c.style.zIndex=10-a;c.style.pointerEvents=a>2?"none":"auto";c.classList.toggle("act",d==0)})}
+function lay(){if(grid)return;cards.forEach((c,i)=>{let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.abs(d),w=c.offsetWidth;c.style.transform=`translateX(${d*w*(innerWidth<700?.58:.74)}px) translateZ(${ent?-a*190:-1200}px) rotateY(${-d*26}deg) scale(${1-a*.05})`;c.style.opacity=ent?(a>2?0:(innerWidth<700&&a>1)?0:1-a*(innerWidth<700?.6:.34)):0;c.style.zIndex=10-a;c.style.pointerEvents=a>2?"none":"auto";c.classList.toggle("act",d==0)})}
 function fade(){cards.forEach((c,i)=>setTimeout(()=>c.querySelector(".pim").classList.add("ld"),i*180))}
 cards.forEach((c,i)=>c.onclick=()=>{if(!grid){cur=i;lay()}});
 const go=n=>{cur=(cur+n+N)%N;lay()};$("#pv").onclick=()=>go(-1);$("#nx").onclick=()=>go(1);
@@ -381,7 +386,7 @@ const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"");
 addEventListener("scroll",()=>{$("#bar").style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+"%"},{passive:true});
 JOURNEY.forEach(j=>$("#tl").append(mk("div","card rv",`<h3>${j[0]}</h3><p>${j[1]}</p>`)));
 SKILLS.forEach(s=>{const b=mk("button","card sk rv"+(s[2]?"":" learn"),`<div class="ic${s[3]?" im":""}">${s[3]?`<img src="${IC(s[3])}" alt="${s[1]}" width="34" height="34" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))">`:s[1]}</div><strong>${s[0]}</strong><small>${s[2]?"Used":"Learning"}</small><div class="more">${s[2]?"Used in my projects.":"Currently learning and exploring."}</div>`);b.onclick=()=>b.classList.toggle("open");$("#sg").append(b)});
-[["LinkedIn","linkedin"],["GitHub","github"]].forEach(([l,k])=>{const u=k=="mail"?(CONFIG.email?"mailto:"+CONFIG.email:""):CONFIG.links[k];const a=mk("a","rv",`${l}<span>${u?"Open":"Add link"}</span>`);a.href=u||"#contact";if(u&&k!="mail"){a.target="_blank";a.rel="noopener"}$("#soc").append(a)});
+[["LinkedIn","linkedin"],["GitHub","github"],["Instagram","instagram"],["WhatsApp","whatsapp"],["Email","mail"]].forEach(([l,k])=>{const u=k=="mail"?(CONFIG.email?"mailto:"+CONFIG.email:""):CONFIG.links[k];const a=mk("a","rv",`${l}<span>${u?"Open":"Add link"}</span>`);a.href=u||"#contact";if(u&&k!="mail"){a.target="_blank";a.rel="noopener"}$("#soc").append(a)});
 if(CONFIG.email)$("#mail").textContent=CONFIG.email;
 $("#cf").onsubmit=async e=>{e.preventDefault();const fs=$("#fs"),sb=$("#sb"),say=(t,ok)=>{fs.textContent=t;fs.className="fs "+(ok?"ok":"bad")};
  if($("#bc").value)return;
