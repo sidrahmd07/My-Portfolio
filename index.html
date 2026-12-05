@@ -322,7 +322,7 @@ header{z-index:60!important}
 
 <script>
 /* ===== EDIT YOUR CONTENT HERE ===== */
-const CONFIG={email:"sid192007@gmail.com",emailjs:{service:"",template:"",key:""}, /* best option: see emailjs.com (fill these 3 values) */ formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07",instagram:"",whatsapp:""}};
+const CONFIG={email:"sid192007@gmail.com",emailjs:{service:"",template:"",key:""}, /* best option: see emailjs.com (fill these 3 values) */ formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07"}};
 const GH="sidrahmd07"; // your GitHub username. Projects below auto-link to matching repos.
 // repo:"" -> auto-match by name. If your repo has a different name, put the exact repo name in repo:"..."
 const PROJECTS=[
@@ -386,7 +386,7 @@ const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"");
 addEventListener("scroll",()=>{$("#bar").style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+"%"},{passive:true});
 JOURNEY.forEach(j=>$("#tl").append(mk("div","card rv",`<h3>${j[0]}</h3><p>${j[1]}</p>`)));
 SKILLS.forEach(s=>{const b=mk("button","card sk rv"+(s[2]?"":" learn"),`<div class="ic${s[3]?" im":""}">${s[3]?`<img src="${IC(s[3])}" alt="${s[1]}" width="34" height="34" loading="lazy" onerror="this.replaceWith(document.createTextNode(this.alt))">`:s[1]}</div><strong>${s[0]}</strong><small>${s[2]?"Used":"Learning"}</small><div class="more">${s[2]?"Used in my projects.":"Currently learning and exploring."}</div>`);b.onclick=()=>b.classList.toggle("open");$("#sg").append(b)});
-[["LinkedIn","linkedin"],["GitHub","github"],["Instagram","instagram"],["WhatsApp","whatsapp"],["Email","mail"]].forEach(([l,k])=>{const u=k=="mail"?(CONFIG.email?"mailto:"+CONFIG.email:""):CONFIG.links[k];const a=mk("a","rv",`${l}<span>${u?"Open":"Add link"}</span>`);a.href=u||"#contact";if(u&&k!="mail"){a.target="_blank";a.rel="noopener"}$("#soc").append(a)});
+[["LinkedIn","linkedin"],["GitHub","github"]].forEach(([l,k])=>{const u=k=="mail"?(CONFIG.email?"mailto:"+CONFIG.email:""):CONFIG.links[k];const a=mk("a","rv",`${l}<span>${u?"Open":"Add link"}</span>`);a.href=u||"#contact";if(u&&k!="mail"){a.target="_blank";a.rel="noopener"}$("#soc").append(a)});
 if(CONFIG.email)$("#mail").textContent=CONFIG.email;
 $("#cf").onsubmit=async e=>{e.preventDefault();const fs=$("#fs"),sb=$("#sb"),say=(t,ok)=>{fs.textContent=t;fs.className="fs "+(ok?"ok":"bad")};
  if($("#bc").value)return;
