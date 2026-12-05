@@ -317,7 +317,7 @@ body.go .hc>*{opacity:1;transform:none}body.go .panel{opacity:1;transform:none;f
 
 <script>
 /* ===== EDIT YOUR CONTENT HERE ===== */
-const CONFIG={email:"sid192007@gmail.com",formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07",instagram:"",whatsapp:""}};
+const CONFIG={email:"sid192007@gmail.com",emailjs:{service:"service_zw3iqvp",template:"template_wagsuol",key:"xvV3JkV8vEeNV81g-"}, /* best option: see emailjs.com (fill these 3 values) */ formspree:"", formKey:"", /* optional: Formspree URL or Web3Forms key. Leave empty to use just your email (FormSubmit) */  /* free key from web3forms.com: enter your email there, they mail you the key */ links:{linkedin:"https://www.linkedin.com/in/sidrah-mohammed-352a04392/",github:"https://github.com/sidrahmd07",instagram:"",whatsapp:""}};
 const GH="sidrahmd07"; // your GitHub username. Projects below auto-link to matching repos.
 // repo:"" -> auto-match by name. If your repo has a different name, put the exact repo name in repo:"..."
 const PROJECTS=[
@@ -387,14 +387,15 @@ $("#cf").onsubmit=async e=>{e.preventDefault();const fs=$("#fs"),sb=$("#sb"),say
  if($("#bc").value)return;
  const d={name:$("#n").value.trim(),email:$("#e").value.trim(),message:$("#m").value.trim()},sub="New portfolio message from "+d.name;
  let url,body;
- if(CONFIG.formspree){url=CONFIG.formspree;body={name:d.name,email:d.email,message:d.message,_subject:sub}}
+ if(CONFIG.emailjs&&CONFIG.emailjs.key){url="https://api.emailjs.com/api/v1.0/email/send";body={service_id:CONFIG.emailjs.service,template_id:CONFIG.emailjs.template,user_id:CONFIG.emailjs.key,template_params:{name:d.name,email:d.email,message:d.message,title:"Portfolio message from "+d.name,time:new Date().toLocaleString(),from_name:d.name,from_email:d.email,reply_to:d.email,subject:sub}}}
+ else if(CONFIG.formspree){url=CONFIG.formspree;body={name:d.name,email:d.email,message:d.message,_subject:sub}}
  else if(CONFIG.formKey){url="https://api.web3forms.com/submit";body={access_key:CONFIG.formKey,subject:sub,name:d.name,email:d.email,message:d.message,replyto:d.email}}
  else if(CONFIG.email){url="https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.email);body={name:d.name,email:d.email,message:d.message,_subject:sub,_replyto:d.email,_captcha:"false",_template:"table"}}
  else{say("Add your email in CONFIG (top of the script) to turn the form on.",0);return}
  sb.disabled=true;sb.textContent="Sending…";say("");
  try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
   const ok=r.ok&&j.success!==false&&j.success!=="false";
-  if(ok){say("Message sent. Thank you, I will reply soon.",1);$("#cf").reset()}else throw new Error(j.message||j.error||"failed")}
+  console.log("form response",j);if(ok){const m=(j.message||"");say(/activ|confirm/i.test(m)?"Almost done: "+m:"Message sent. Thank you, I will reply soon.",1);$("#cf").reset()}else throw new Error(j.message||j.error||"failed")}
  catch(err){say("Could not send right now"+(err.message&&err.message!="failed"?" ("+err.message+")":"")+". Please try again"+(CONFIG.email?" or email me at "+CONFIG.email:"")+".",0)}
  sb.disabled=false;sb.textContent="Send message"};
 $("#yr").textContent=new Date().getFullYear();
